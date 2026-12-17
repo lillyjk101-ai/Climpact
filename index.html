@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1320">
+<title>Climact: Japan</title>
+<meta name="claude:search" content="Climact: Japan is an interactive climate education site for Japan with real photographs, a realistic 3D Earth and a terrain map of Japan. Visitors scrub a timeline through past and forecast weather, compare an experimental machine-learning forecast, read climate insights and culture stories, plan weekly actions and download a report. It works like Windy or Zoom Earth combined with an editorial travel magazine, in English, Japanese, Hindi and Kannada.">
+<meta name="description" content="Weather, seasons and climate across Japan: real forecasts, a 3D Earth, climate insights and practical actions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Be+Vietnam+Pro:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<div id="announce" class="sr" aria-live="polite"></div>
+<div id="bgScene" aria-hidden="true"><div class="bgPh" id="bgPh"></div><canvas id="bgfx"></canvas></div>
+
+<header class="topbar" role="banner">
+ <nav class="navin glass" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+  <a class="brand" href="#overview" aria-label="Climact Japan">
+   <svg class="logo" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><defs>
+    <linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4f86"/><stop offset=".55" stop-color="#e58c5a"/><stop offset="1" stop-color="#f6c88a"/></linearGradient>
+    <radialGradient id="lgSun" cx=".4" cy=".35"><stop offset="0" stop-color="#ffe9c2"/><stop offset=".6" stop-color="#ff7a45"/><stop offset="1" stop-color="#d9412a"/></radialGradient>
+    <linearGradient id="lgMt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d4f72"/><stop offset=".5" stop-color="#2a3756"/><stop offset="1" stop-color="#1b2540"/></linearGradient>
+    <linearGradient id="lgSnow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6ecf6"/><stop offset="1" stop-color="#a9b6cf"/></linearGradient>
+    <clipPath id="lgClip"><circle cx="32" cy="32" r="30"/></clipPath></defs>
+    <g clip-path="url(#lgClip)"><rect width="64" height="64" fill="url(#lgSky)"/><circle cx="44" cy="22" r="8" fill="url(#lgSun)"/>
+    <path d="M-2 54 L24 27 Q32 21 40 27 L66 54 V66 H-2Z" fill="url(#lgMt)"/>
+    <path d="M24 27 Q32 21 40 27 L44.5 31.5 L41 30.5 L38.5 33 L35.5 30 L32 33.5 L28.5 30 L25.5 33 L22.5 30.5 L19.5 31.5Z" fill="url(#lgSnow)"/>
+    <path d="M-2 56 Q16 50 32 55 T66 53 V66 H-2Z" fill="#14203a" opacity=".9"/><path d="M4 58h18M34 60h22" stroke="#f6c88a" stroke-width=".9" opacity=".6"/></g>
+    <circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/></svg>
+   <span class="wm">Clim<em>act</em></span> <small data-i18n="brand.sub">Japan</small></a>
+  <div class="links" id="navLinks">
+   <a href="#overview" data-i18n="nav.overview">Overview</a>
+   <a href="#weather" data-i18n="nav.weather">Japan Weather</a>
+   <a href="#insights" data-i18n="nav.insights">Climate Insights</a>
+   <a href="#discover" data-i18n="nav.discover">Discover</a>
+   <a href="#impact" data-i18n="nav.impact">My Impact</a>
+   <a href="#report" data-i18n="nav.report">My Report</a>
+  </div>
+  <a class="xpChip" id="xpChip" href="#overview" title=""></a>
+  <span class="chip status" id="dataStatus" role="status"><i class="dot snap" aria-hidden="true"></i><span id="dataStatusTxt" data-i18n="status.loading">Loading data</span></span>
+  <button class="btn icon" id="settingsBtn" aria-haspopup="dialog" aria-controls="settings" data-i18n-attr="aria-label:settings.open"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.3 4.6.1-1.1-.1-1.1 2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.9-1.1L15.6 3h-4l-.4 2.7a8 8 0 0 0-1.9 1.1l-2.4-1-2 3.4 2 1.6-.1 1.1.1 1.1-2 1.6 2 3.4 2.4-1c.6.5 1.2.8 1.9 1.1l.4 2.7h4l.4-2.7a8 8 0 0 0 1.9-1.1l2.4 1 2-3.4-2-1.6Z"/></svg><span class="lbl-txt" data-i18n="settings.title">Settings</span></button>
+  <button class="btn icon" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span data-i18n="nav.menu">Menu</span></button>
+ </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="view" id="v-overview" aria-labelledby="h-over">
+ <nav class="storyBar" id="storyBar" data-i18n-attr="aria-label:story.bar"></nav>
+ <div class="hero" id="hero">
+  <div class="photo" id="heroPhoto" role="img"></div>
+  <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+  <div class="fog f1" aria-hidden="true"></div><div class="fog f2" aria-hidden="true"></div>
+  <div class="heroShade" aria-hidden="true"></div>
+  <div class="heroBody">
+   <div class="heroMain">
+    <p class="loc st"><span class="chip" id="heroMode"><i class="dot snap" aria-hidden="true"></i><span></span></span><span id="heroWhere"></span><span aria-hidden="true">·</span><time id="heroClock"></time></p>
+    <h1 class="st" id="h-over"><span class="dec" data-i18n="hero.title">Japan's sky, observed.</span></h1>
+    <p class="st heroSub" data-i18n="hero.sub">A cinematic observatory for weather, seasons and climate across the archipelago</p>
+    <div class="st heroNow glass">
+     <div class="wxIcon" id="heroIcon" aria-hidden="true"></div>
+     <div><b id="heroTemp">--</b><span id="heroCond"></span></div>
+     <dl class="heroStats" id="heroStats"></dl>
+    </div>
+    <div class="ctl st">
+     <a class="btn pri playBtn" href="#weather"><span aria-hidden="true">▶</span> <span data-i18n="hero.cta">Explore the forecast</span></a>
+     <button class="btn infoBtn" id="storyBtn" type="button"><span aria-hidden="true">◉</span> <span data-i18n="story.todayBtn">Today's story</span></button>
+     <label class="sr" for="heroCity" data-i18n="common.location">Location</label>
+     <select id="heroCity"></select>
+    </div>
+    <div class="heroThumbs st" id="heroThumbs" role="group" data-i18n-attr="aria-label:hero.more"></div>
+   </div>
+   <aside class="heroSide glass st" aria-labelledby="fxTitle">
+    <h2 class="h6" id="fxTitle" data-i18n="fx.title">Sky effects</h2>
+    <p class="tiny" data-i18n="fx.help">Effects follow the forecast for this place. Try a preview; previews are not current conditions.</p>
+    <div class="fxGrid" role="group" id="fxSeg" data-i18n-attr="aria-label:fx.title"></div>
+    <p class="tiny" id="fxNote" aria-live="polite"></p>
+   </aside>
+  </div>
+  <p class="credit" id="heroCredit"></p>
+ </div>
+
+ <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+ <div class="rows" id="rows">
+  <section class="rowS" aria-labelledby="rowNudgeT"><div class="rowH"><h2 id="rowNudgeT"></h2><p class="rowSub" data-i18n="row.nudgesSub">Picked from today's forecast. Each one shows its estimated CO₂ saving and how it was worked out.</p></div>
+   <div class="railWrap"><button class="rArrow l" data-scroll="rowNudges" data-dir="l" data-i18n-attr="aria-label:row.prev">‹</button><div class="rail" id="rowNudges"></div><button class="rArrow r" data-scroll="rowNudges" data-dir="r" data-i18n-attr="aria-label:row.next">›</button></div></section>
+  <section class="rowS" aria-labelledby="rowEpT"><div class="rowH"><h2 id="rowEpT" data-i18n="row.episodes">Continue learning</h2><p class="rowSub" data-i18n="row.episodesSub">Two-minute episodes on weather, climate and life in Japan. Finish one for +10 XP.</p></div>
+   <div class="railWrap"><button class="rArrow l" data-scroll="rowEpisodes" data-dir="l" data-i18n-attr="aria-label:row.prev">‹</button><div class="rail" id="rowEpisodes"></div><button class="rArrow r" data-scroll="rowEpisodes" data-dir="r" data-i18n-attr="aria-label:row.next">›</button></div></section>
+  <section class="rowS" aria-labelledby="rowCityT"><div class="rowH"><h2 id="rowCityT" data-i18n="row.cities">Japan right now</h2><p class="rowSub" data-i18n="ov.acrossText">Japan spans about 3,000 km from subarctic Hokkaido to subtropical Okinawa, so one moment holds several climates at once. Choose any place to see it in the landscape above.</p></div>
+   <div class="cityStrip" id="cityStrip" role="list"></div></section>
+  <section class="rowS" aria-labelledby="rowTopT"><div class="rowH"><h2 id="rowTopT" data-i18n="row.top10">Top 10 warmest years in Japan</h2><p class="rowSub" id="top10Note"></p></div>
+   <div class="railWrap"><button class="rArrow l" data-scroll="rowTop10" data-dir="l" data-i18n-attr="aria-label:row.prev">‹</button><div class="rail" id="rowTop10"></div><button class="rArrow r" data-scroll="rowTop10" data-dir="r" data-i18n-attr="aria-label:row.next">›</button></div></section>
+  <section class="rowS" aria-labelledby="rowChT"><div class="rowH"><h2 id="rowChT" data-i18n="row.challenges">Quick challenges</h2></div>
+   <div class="railWrap"><button class="rArrow l" data-scroll="rowChallenges" data-dir="l" data-i18n-attr="aria-label:row.prev">‹</button><div class="rail" id="rowChallenges"></div><button class="rArrow r" data-scroll="rowChallenges" data-dir="r" data-i18n-attr="aria-label:row.next">›</button></div></section>
+  <section class="rowS" aria-labelledby="rowPrT"><div class="rowH"><h2 id="rowPrT" data-i18n="row.progress">Your progress</h2><p class="rowSub" data-i18n="row.progressSub">XP, badges and your daily streak are saved only in this browser.</p></div>
+   <div class="railWrap"><button class="rArrow l" data-scroll="rowProgress" data-dir="l" data-i18n-attr="aria-label:row.prev">‹</button><div class="rail" id="rowProgress"></div><button class="rArrow r" data-scroll="rowProgress" data-dir="r" data-i18n-attr="aria-label:row.next">›</button></div></section>
+  <div class="bento" id="ovBento" hidden></div>
+ </div>
+</section>
+
+<!-- ================= WEATHER ================= -->
+<section class="view" id="v-weather" aria-labelledby="h-wx">
+ <div class="stage" id="stage">
+  <div class="stageView" id="earthView">
+   <canvas id="earth" tabindex="0" role="application" aria-describedby="earthDesc" data-i18n-attr="aria-label:earth.label"></canvas>
+   <div id="earthLabels" class="earthLabels"></div>
+   <div class="celest" aria-hidden="true"><span id="sunMk" class="sunMk"></span><span id="moonMk" class="moonMk"></span></div>
+   <p class="dnChip" id="dayNight"></p>
+   <div class="stageState" id="earthState" role="status" aria-live="polite"></div>
+   <p class="sr" id="earthDesc" data-i18n="earth.desc">A 3D Earth using NASA imagery. It turns toward Japan when the page opens. Day and night shading follows the selected time. Drag or use arrow keys to rotate, plus and minus to zoom. Forecast places are buttons. Every value is also in the location table.</p>
+  </div>
+  <div class="stageView" id="mapView" hidden>
+   <canvas id="map" aria-hidden="true"></canvas>
+   <svg id="mapSvg" role="group" data-i18n-attr="aria-label:map.label"></svg>
+  </div>
+
+  <div class="panel glass left" id="layerPanel">
+   <h1 class="h5" id="h-wx" data-i18n="wx.title">Japan weather explorer</h1>
+   <div class="search" role="search">
+    <label for="search" class="sr" data-i18n="search.label">Search places</label>
+    <input id="search" type="search" autocomplete="off" aria-autocomplete="list" aria-controls="searchList" aria-expanded="false" data-i18n-attr="placeholder:search.placeholder">
+    <ul id="searchList" role="listbox" hidden></ul>
+   </div>
+   <div class="seg" role="group" id="viewSeg" data-i18n-attr="aria-label:wx.viewLabel">
+    <button data-v="earth" aria-pressed="true" data-i18n="wx.globe">Globe</button><button data-v="map" aria-pressed="false" data-i18n="wx.map">Japan map</button>
+   </div>
+   <h2 class="h6" data-i18n="wx.layers">Layers</h2>
+   <div class="layerList" role="group" id="layerList" data-i18n-attr="aria-label:wx.layers"></div>
+   <div class="toggles">
+    <label><input type="checkbox" id="tParticles" checked> <span data-i18n="wx.particles">Animated wind</span></label>
+    <label><input type="checkbox" id="tIsobars" checked> <span data-i18n="wx.isobars">Pressure lines (isobars)</span></label>
+    <label><input type="checkbox" id="tClouds" checked> <span data-i18n="wx.texClouds">Illustrative cloud texture</span></label>
+   </div>
+   <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="panel glass right" id="placePanel" aria-live="polite"></div>
+
+  <div class="gCtl" role="toolbar" data-i18n-attr="aria-label:earth.controls">
+   <button class="btn icon" id="gPause" aria-pressed="false"></button>
+   <button class="btn icon" id="gIn" data-i18n-attr="aria-label:earth.zoomIn;title:earth.zoomIn">＋</button>
+   <button class="btn icon" id="gOut" data-i18n-attr="aria-label:earth.zoomOut;title:earth.zoomOut">－</button>
+   <button class="btn icon" id="gReset" data-i18n-attr="aria-label:earth.reset;title:earth.reset">⌂</button>
+  </div>
+
+  <div class="timeline glass" id="timeline">
+   <button class="btn icon" id="tlPrev" data-i18n-attr="aria-label:tl.prev">‹</button>
+   <button class="btn icon" id="tlPlay" aria-pressed="false" data-i18n-attr="aria-label:tl.play">▶</button>
+   <button class="btn icon" id="tlNext" data-i18n-attr="aria-label:tl.next">›</button>
+   <button class="btn" id="tlNow" data-i18n="tl.now">Now</button>
+   <div class="tlTrack">
+    <label for="tl" class="sr" data-i18n="tl.label">Time</label>
+    <input type="range" id="tl" min="0" max="359" value="168" step="1">
+    <div class="tlDays" id="tlDays" aria-hidden="true"></div>
+   </div>
+   <output id="tlOut" for="tl"></output>
+  </div>
+  <p class="stageNote tiny" id="stageNote"></p>
+ </div>
+
+ <div class="wrap band">
+  <div class="sec-h"><div><h2 id="h-explorer" data-i18n="ex.title">Detailed forecast</h2><p class="muted" id="exMeta"></p></div>
+   <div class="row">
+    <label class="lbl" for="histDate" data-i18n="ex.histDate">Look up a past date</label>
+    <input type="date" id="histDate" min="2011-01-01">
+    <button class="btn" id="histGo" data-i18n="ex.show">Show</button>
+   </div>
+  </div>
+  <div id="histOut" aria-live="polite"></div>
+  <div class="bento" id="charts"></div>
+  <div class="bento" style="margin-top:18px">
+   <div class="glass card c12">
+    <div class="sec-h"><h3 data-i18n="tbl.title">All places at the selected time</h3>
+     <div><label for="tblFilter" class="sr" data-i18n="tbl.filter">Filter places</label><input id="tblFilter" type="search" data-i18n-attr="placeholder:tbl.filter"></div></div>
+    <p class="tiny" id="tblCap"></p>
+    <div class="scroll"><table class="stack" id="wxTable"><thead></thead><tbody></tbody></table></div>
+   </div>
+  </div>
+  <div class="glass card" style="margin-top:18px">
+   <h3 data-i18n="read.title">How to read this page</h3>
+   <div class="cols3" id="readHow"></div>
+   <p class="src" id="wxSrc"></p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= INSIGHTS ================= -->
+<section class="view" id="v-insights" aria-labelledby="h-ins">
+ <div class="insHero" style="--img:url('assets/photos/hirosaki.jpg')">
+  <div class="wrap">
+   <p class="lbl" data-i18n="nav.insights">Climate Insights</p>
+   <h2 id="h-ins"><span class="dec" data-i18n="ins.title">Weather is today. Climate is the long story.</span></h2>
+   <p class="insLead" data-i18n="ins.lead"></p>
+   <div class="statRow" id="insStats"></div>
+  </div>
+  <p class="credit" id="insCredit"></p>
+ </div>
+ <div class="wrap band">
+  <div class="sec-h"><h2 data-i18n="insx.stripesT">128 years in colour</h2><p data-i18n="insx.stripesL"></p></div>
+  <div id="insStripes"></div>
+ </div>
+ <div class="wrap band">
+  <div class="glass card zoomCard" id="insZoom"></div>
+ </div>
+ <div class="wrap band">
+  <div class="sec-h"><h2 data-i18n="insx.cardsT">What shapes Japan's weather</h2><p data-i18n="insx.cardsL"></p></div>
+  <div class="storyRail" id="insCards"></div>
+ </div>
+ <div class="wrap band">
+  <div class="quizWrap" style="--img:url('assets/photos/miyajima.jpg')">
+   <div class="quizIntro"><p class="lbl" data-i18n="quiz.kicker">Quiz</p><h2 data-i18n="quiz.title">How well do you know Japan's weather?</h2></div>
+   <div class="glass card quiz" id="quiz"></div>
+  </div>
+ </div>
+ <div class="wrap band">
+  <div class="bento" id="insCharts"></div>
+ </div>
+</section>
+
+<!-- ================= DISCOVER ================= -->
+<section class="view" id="v-discover" aria-labelledby="h-disc">
+ <div class="wrap band top">
+  <div class="sec-h"><h2 id="h-disc"><span class="dec" data-i18n="disc.title">Seasons shape everyday Japan</span></h2><p data-i18n="disc.lead">Weather sets the rhythm of festivals, food, travel and craft, and it differs sharply from north to south. These stories connect the forecast to daily life, with sources for each fact.</p></div>
+  <div class="glass card">
+   <div class="sec-h"><h3 data-i18n="cal.title">The seasonal calendar</h3><p class="small" data-i18n="cal.help">Choose a month. Bands show typical timing on Honshu; Hokkaido runs later and Okinawa earlier. Timing varies each year.</p></div>
+   <div class="months" id="months" role="group" data-i18n-attr="aria-label:cal.month"></div>
+   <div class="bands" id="bands"></div>
+   <div id="monthTxt" aria-live="polite"></div>
+   <p class="src" data-i18n-html="cal.src"></p>
+  </div>
+  <div id="stories"></div>
+ </div>
+ <div class="marquee" aria-hidden="true"><div id="mq2"></div></div>
+ <div class="wrap band">
+  <div class="sec-h"><h2 data-i18n="graph.title">How it all connects</h2><p data-i18n="graph.lead">Drag nodes, hover or focus one to see its links, and choose a node to read how it ties weather to daily life.</p></div>
+  <div class="bento">
+   <div class="glass card c8 graphBox"><svg id="graph" role="img" data-i18n-attr="aria-label:graph.aria"></svg></div>
+   <div class="glass card c4" id="gInfo" aria-live="polite"></div>
+   <div class="glass card c12"><h3 class="h6" data-i18n="graph.list">All nodes (keyboard and screen-reader list)</h3><div class="keyList" id="gList"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="view" id="v-impact" aria-labelledby="h-imp">
+ <div class="wrap band top">
+  <div class="sec-h"><h2 id="h-imp"><span class="dec" data-i18n="imp.title">Plan a lighter week</span></h2><p data-i18n="imp.lead">Pick actions you plan to take this week. Each estimate shows its sum and its source, and you can change every assumption.</p></div>
+  <div class="bento">
+   <div class="glass card c7" id="acts"></div>
+   <div class="glass card c5 sticky">
+    <p class="lbl" data-i18n="imp.total">Estimated avoided emissions this week</p>
+    <div class="bigNum" id="impTotal">0</div><p class="muted" data-i18n="imp.unit">kg CO₂ (approximate)</p>
+    <div id="impBars" class="bars"></div>
+    <div class="row"><button class="btn pri" id="saveWeek" data-i18n="imp.save">Save this week</button><button class="btn" id="clearWeek" data-i18n="imp.clear">Clear saved weeks</button></div>
+    <p class="tiny" id="savedInfo" data-i18n="imp.savedLocal">Saved only in this browser.</p>
+    <div id="history"></div>
+    <div id="streak"></div>
+   </div>
+   <div class="glass card c12" id="impSources"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= REPORT ================= -->
+<section class="view" id="v-report" aria-labelledby="h-rep">
+ <div class="wrap band top">
+  <div class="sec-h"><h2 id="h-rep"><span class="dec" data-i18n="rep.title">My weather and impact snapshot</span></h2><p data-i18n="rep.lead">A one-page summary of the forecast you selected and the actions you saved. Download it or copy it as text.</p></div>
+  <div class="bento">
+   <div class="glass card c12 repBar">
+    <div class="repField"><label class="lbl" for="repCity" data-i18n="common.location">Location</label><select id="repCity"></select></div>
+    <div class="repField"><label class="lbl" for="repHrs" data-i18n="rep.window">Forecast window</label>
+    <select id="repHrs"><option value="24" data-i18n="rep.h24">Next 24 hours</option><option value="72" selected data-i18n="rep.h72">Next 3 days</option><option value="168" data-i18n="rep.h168">Next 7 days</option></select></div>
+    <div class="repBtns"><button class="btn pri" id="dlHtml" data-i18n="rep.dlHtml">Download report</button><button class="btn" id="dlCsv" data-i18n="rep.dlCsv">Download CSV</button><button class="btn" id="cpTxt" data-i18n="rep.copy">Copy as text</button></div>
+    <p class="tiny" id="dlNote" aria-live="polite"></p>
+   </div>
+   <div class="c12"><article class="rep" id="rep" data-i18n-attr="aria-label:rep.preview"></article></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot" role="contentinfo">
+ <div class="wrap cols3" id="footCols"></div>
+</footer>
+
+<!-- ================= SETTINGS ================= -->
+<div class="drawerBack" id="drawerBack" hidden></div>
+<aside class="drawer glass" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+ <div class="sec-h"><h2 class="h5" id="setTitle" data-i18n="settings.title">Settings</h2><button class="btn icon" id="settingsClose" data-i18n-attr="aria-label:settings.close">✕</button></div>
+ <form id="setForm" onsubmit="return false">
+  <fieldset><legend data-i18n="settings.language">Language</legend>
+   <select id="sLang" aria-labelledby="sLangL"><option value="en">English</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文（台灣）</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
+   <span id="sLangL" class="sr" data-i18n="settings.language">Language</span>
+  </fieldset>
+  <fieldset><legend data-i18n="settings.units">Units</legend>
+   <div class="row">
+    <label><span data-i18n="settings.temp">Temperature</span><select id="sTemp"><option value="c">°C</option><option value="f">°F</option></select></label>
+    <label><span data-i18n="settings.wind">Wind</span><select id="sWind"><option value="kmh">km/h</option><option value="mph">mph</option><option value="ms">m/s</option></select></label>
+    <label><span data-i18n="settings.precip">Precipitation</span><select id="sPrecip"><option value="mm">mm</option><option value="in">in</option></select></label>
+   </div>
+  </fieldset>
+  <fieldset><legend data-i18n="settings.display">Display and accessibility</legend>
+   <label><span data-i18n="settings.theme">Theme</span><select id="sTheme"><option value="system" data-i18n="settings.themeSys">Match my device</option><option value="light" data-i18n="settings.themeLight">Light</option><option value="dark" data-i18n="settings.themeDark">Dark</option></select></label>
+   <label><span data-i18n="settings.textSize">Text size</span><select id="sText"><option value="1">100%</option><option value="1.125">112%</option><option value="1.25">125%</option><option value="1.5">150%</option></select></label>
+   <label class="sw"><input type="checkbox" id="sContrast"> <span data-i18n="settings.contrast">High contrast</span></label>
+   <label class="sw"><input type="checkbox" id="sMotion"> <span data-i18n="settings.motion">Reduce motion</span></label>
+   <label class="sw"><input type="checkbox" id="sFlash"> <span data-i18n="settings.flash">Reduce flashing (no lightning glow)</span></label>
+   <label class="sw"><input type="checkbox" id="sSimple"> <span data-i18n="settings.simple">Simplified interface</span></label>
+   <label class="sw"><input type="checkbox" id="sFx" checked> <span data-i18n="settings.fx">Weather effects over photos</span></label>
+  </fieldset>
+  <fieldset><legend data-i18n="settings.cursor">Cursor</legend>
+   <label class="sw"><input type="checkbox" id="sCursorOn"> <span data-i18n="settings.cursorOn">Custom cursor</span></label>
+   <div class="cursorPick" id="cursorPick" role="radiogroup" data-i18n-attr="aria-label:settings.cursorStyle"></div>
+   <label class="sizeL"><span data-i18n="settings.cursorSize">Cursor size</span><select id="sCurSize"><option value="28" data-i18n="settings.sizeS">Small</option><option value="40" data-i18n="settings.sizeM">Medium</option><option value="56" data-i18n="settings.sizeL">Large</option><option value="72" data-i18n="settings.sizeXL">Extra large</option></select></label>
+   <label class="sw"><input type="checkbox" id="sTrail"> <span data-i18n="settings.trail">Cursor trail effect</span></label>
+  </fieldset>
+  <p class="tiny" data-i18n="settings.saved">Settings are saved in this browser only.</p>
+  <button class="btn" id="sReset" type="button" data-i18n="settings.reset">Restore defaults</button>
+ </form>
+</aside>
+<dialog class="epDlg" id="epDlg"></dialog>
+<dialog class="storyDlg" id="storyDlg"></dialog>
+<div class="xpPop" id="xpPop" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<noscript><p class="wrap">Climact needs JavaScript for its maps and charts. Forecast data comes from Open-Meteo (open-meteo.com).</p></noscript>
+<script src="js/vendor/d3.min.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

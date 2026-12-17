@@ -1,0 +1,226 @@
+{
+ "fuji": {
+  "title": "Mount Fuji at sunset, March 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg",
+  "artist": "Romain Guy from San Francisco, USA",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "hokkaido": {
+  "title": "Shikaoi in January 2007.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shikaoi_in_January_2007.jpg",
+  "artist": "Christophe sapporo",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "cedar": {
+  "title": "Tanzawa's Sugi forest (49442625462).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tanzawa%27s_Sugi_forest_(49442625462).jpg",
+  "artist": "Raita Futo from Tokyo, Japan",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "snowcountry": {
+  "title": "Shirakawago.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shirakawago.jpg",
+  "artist": "Jordy Meow",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "kyoto": {
+  "title": "Kiyomizu-dera, Kyoto, November 2016 -01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg",
+  "artist": "Martin Falbisoner",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "alps": {
+  "title": "20171028 Kamikochi 1431 (37831574535).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20171028_Kamikochi_1431_(37831574535).jpg",
+  "artist": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "tokyo": {
+  "title": "Buildings with colorful neon street signs at blue hour, Shinjuku, Tokyo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Buildings_with_colorful_neon_street_signs_at_blue_hour,_Shinjuku,_Tokyo.jpg",
+  "artist": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "coast": {
+  "title": "131221 Sandanbeki Shirahama Wakayama pref Japan01bs5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:131221_Sandanbeki_Shirahama_Wakayama_pref_Japan01bs5.jpg",
+  "artist": "663highland",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+ },
+ "volcano": {
+  "title": "Sakurajima-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sakurajima-2.jpg",
+  "artist": "Drivephotographer",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "okinawa": {
+  "title": "Ishigaki Kabira Bay.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ishigaki_Kabira_Bay.JPG",
+  "artist": "BenedettaR",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "story-tea": {
+  "title": "Japan tea ceremony 1165.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japan_tea_ceremony_1165.jpg",
+  "artist": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "story-torii": {
+  "title": "Double torii path at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+  "artist": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "story-food": {
+  "title": "Iwami squid drying DSC01868.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Iwami_squid_drying_DSC01868.jpg",
+  "artist": "David Monniaux",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "story-city": {
+  "title": "Shibuya Crossing (53331238113).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing_(53331238113).jpg",
+  "artist": "Dick Thomas Johnson from Tokyo, Japan",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "story-fuji-night": {
+  "title": "Mount Fuji at night, Kawaguchiko.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_night,_Kawaguchiko.jpg",
+  "artist": "Sergiy Galyonkin",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "tokyo-rain": {
+  "title": "Japanese national route 15 at Shimbashi 20090628 1622 3667027091.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_national_route_15_at_Shimbashi_20090628_1622_3667027091.jpg",
+  "artist": "contri from Yonezawa-Shi, Yamagata, Japan",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "miyajima": {
+  "title": "Itsukushima-jinja torii at sunset, Miyajima, Japan, 20240816 1812 4144.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Itsukushima-jinja_torii_at_sunset,_Miyajima,_Japan,_20240816_1812_4144.jpg",
+  "artist": "Jakub Hałun",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "tokyotower": {
+  "title": "Tokyo Tower at night from Shibuya Stream.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_from_Shibuya_Stream.jpg",
+  "artist": "Syced",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "hirosaki": {
+  "title": "Cherry blossoms along the moat of Hirosaki Castle at night 20260420l.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_along_the_moat_of_Hirosaki_Castle_at_night_20260420l.jpg",
+  "artist": "掬茶",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "bamboo": {
+  "title": "Bamboo Forest, Arashiyama, Kyoto, Japan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg",
+  "artist": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "nara": {
+  "title": "Sika Deer in Nara Park, Japan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sika_Deer_in_Nara_Park,_Japan.jpg",
+  "artist": "Arczi",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "garden": {
+  "title": "Japanese garden scenery at Expo’70 Commemorative Park in Osaka, November 2017 - 146.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_garden_scenery_at_Expo%E2%80%9970_Commemorative_Park_in_Osaka,_November_2017_-_146.jpg",
+  "artist": "Laitche",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "city-kushiro": {
+  "title": "Kushiro-Shitsugen Kushiro-river.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kushiro-Shitsugen_Kushiro-river.jpg",
+  "artist": "MaedaAkihiko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "city-matsumoto": {
+  "title": "Matsumoto Castle05s5s4592.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Matsumoto_Castle05s5s4592.jpg",
+  "artist": "663highland",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+ },
+ "city-sapporo": {
+  "title": "Sapporo TV Tower and Odori park.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Sapporo_TV_Tower_and_Odori_park.JPG",
+  "artist": "Qiuqizhenghong",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "city-naha": {
+  "title": "Ryutan and Shuri Castle 01.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ryutan_and_Shuri_Castle_01.JPG",
+  "artist": "Abasaa",
+  "license": "Public domain",
+  "licenseUrl": ""
+ },
+ "city-nagoya": {
+  "title": "Nagoya - 52920707356.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagoya_-_52920707356.jpg",
+  "artist": "Kanesue",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "city-kochi": {
+  "title": "Kochi Castle 06.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Kochi_Castle_06.JPG",
+  "artist": "by Reggaeman",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "city-sendai": {
+  "title": "Sendai skyline and Hirose River from Hyojogawara Bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sendai_skyline_and_Hirose_River_from_Hyojogawara_Bridge.jpg",
+  "artist": "掬茶",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "city-fukuoka": {
+  "title": "Fukuoka Tower and pine trees from beach of Seaside Momochi Seaside Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fukuoka_Tower_and_pine_trees_from_beach_of_Seaside_Momochi_Seaside_Park.jpg",
+  "artist": "そらみみ",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "city-niigata": {
+  "title": "Kawabatacho, Chuo Ward, Niigata, Niigata Prefecture 951-8053, Japan - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kawabatacho,_Chuo_Ward,_Niigata,_Niigata_Prefecture_951-8053,_Japan_-_panoramio.jpg",
+  "artist": "Fumihiko Ueno",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "city-kanazawa": {
+  "title": "131109 Kenrokuen Kanazawa Ishikawa pref Japan07s3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:131109_Kenrokuen_Kanazawa_Ishikawa_pref_Japan07s3.jpg",
+  "artist": "663highland",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+ }
+}
